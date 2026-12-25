@@ -18,12 +18,31 @@ GP_FILTER="$HOME/gp/cupsexec/filter/rastertogutenprint.5.3"
 STP_DATA_PATH=""
 [ -n "$STP_DATA_PATH" ] && export STP_DATA_PATH
 
-jobid="${1:-}"; user="${2:-}"; title="${3:-}"; copies="${4:-1}"; opts="${5:-}"; shift 5 2>/dev/null || true
-pdf="${1:-}"
+# Called by ippeveprinter as: script <spool-file> with job attributes in IPP_*
+# env vars (e.g. IPP_COPIES, IPP_JOB_ID). Also accepts the 6-argument CUPS
+# filter convention: script job-id user title copies options [files...].
+if [ "$#" -eq 1 ]; then
+  pdf="$1"
+  jobid="${IPP_JOB_ID:-}"
+  user="${IPP_JOB_ORIGINATING_USER_NAME:-}"
+  title="${IPP_JOB_NAME:-}"
+  copies="${IPP_COPIES:-1}"
+  opts=""
+  if [ "${IPP_MULTIPLE_DOCUMENT_HANDLING:-}" = "separate-documents-collated-copies" ]; then
+    opts="Collate=true"
+  fi
+else
+  jobid="${1:-}"; user="${2:-}"; title="${3:-}"; copies="${4:-1}"; opts="${5:-}"; shift 5 2>/dev/null || true
+  pdf="${1:-}"
+fi
+
+case "$copies" in
+  ''|*[!0-9]*|0) copies=1 ;;
+esac
 
 [ -z "$pdf" ] || [ ! -f "$pdf" ] && { echo "ERROR: no input file" >&2; exit 1; }
 
-echo "INFO: pipeline start job=$jobid file=$pdf" >&2
+echo "INFO: pipeline start job=$jobid copies=$copies file=$pdf" >&2
 
 export PPD="$PPD"
 

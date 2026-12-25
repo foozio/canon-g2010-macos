@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-25
+
+### Fixed
+- **Multi-copy printing**: Fixed `harness/print-pipeline.sh` to handle
+  `ippeveprinter`'s 1-argument invocation (`script <spool-file>`) by reading
+  `IPP_COPIES`, `IPP_JOB_ID`, `IPP_JOB_ORIGINATING_USER_NAME`, `IPP_JOB_NAME`,
+  and `IPP_MULTIPLE_DOCUMENT_HANDLING` from environment variables (while keeping
+  the 6-argument CUPS filter convention fallback). Previously, `copies` always
+  defaulted to `1` and multi-copy jobs only printed a single copy.
+- Added fixture tests in `tests/test-print-pipeline.sh` covering `IPP_COPIES`,
+  `IPP_JOB_ID`, `Collate=true` collation, and invalid copy count fallback.
+
 ## [1.1.0] — 2026-10-04
 
 ### Added

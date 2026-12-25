@@ -16,8 +16,8 @@ public enum RuntimeConstants {
     public static let scannerDevice = "pixma:04A9183A_" + printerSerial
     
     // Application versioning
-    public static let appVersion = "1.1.0"
-    public static let buildVersion = "2"
+    public static let appVersion = "1.1.1"
+    public static let buildVersion = "3"
     
     /// Display version resolved dynamically from Bundle.main if available, else static appVersion.
     public static var displayVersion: String {

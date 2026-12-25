@@ -123,7 +123,7 @@ chmod -R u+w "$APP_BUNDLE"
 # Cellar version produced the binary.
 relink() {
   local bin="$1" match="$2" new="$3" old
-  old="$(otool -L "$bin" | awk '{print $1}' | grep -F "$match" | head -1)"
+  old="$(otool -L "$bin" | awk '{print $1}' | grep -F "$match" | head -1 || true)"
   [ -n "$old" ] || { echo "  (no '$match' recorded in $bin — skipped)"; return 0; }
   echo "  $bin: $old -> $new"
   install_name_tool -change "$old" "$new" "$bin"
