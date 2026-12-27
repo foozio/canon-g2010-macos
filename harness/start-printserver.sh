@@ -23,8 +23,12 @@ SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 
 # Quoted: installers substitute this path with the runtime's own
 # bin/ippeveprinter, which lives under "Application Support" (has a space).
+# CUPS 2.4.21 ippeveprinter checks the HTTP Host: header against both loopback
+# names and printer->hostname; without -n localhost it rejects Host: localhost
+# with HTTP 400 whenever hostname resolves to an IP or LAN name.
 exec "/opt/homebrew/opt/cups/bin/ippeveprinter" \
   -p 8632 \
+  -n localhost \
   -c "$SCRIPT_DIR/print-pipeline.sh" \
   -d "$SCRIPT_DIR/spool" \
   -M Canon \

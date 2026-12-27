@@ -43,6 +43,7 @@ assert_contains "$LAUNCHER" '/opt/homebrew/opt/cups/bin/ippeveprinter'
 assert_contains "$LAUNCHER" '-c "$SCRIPT_DIR/print-pipeline.sh"'
 assert_contains "$LAUNCHER" '-d "$SCRIPT_DIR/spool"'
 assert_contains "$LAUNCHER" '-f application/pdf'
+assert_contains "$LAUNCHER" '-n localhost'
 
 # 1b. TASK-003: new spool/log files are born owner-only via the launcher.
 assert_contains "$LAUNCHER" 'umask 077'
